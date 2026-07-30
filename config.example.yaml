@@ -1,0 +1,92 @@
+# QQ群管机器人配置示例
+# 复制为 config.yaml 并填入你的真实信息
+
+# go-cqhttp 服务地址
+go_cqhttp:
+  base_url: "http://127.0.0.1:5700"
+  access_token: ""  # 如果你在 go-cqhttp 启用了 access_token，在此填写
+
+# 机器人账号（可选，用于标识）
+bot:
+  nickname: "小助手"
+  self_id: ""
+
+# 群配置
+groups:
+  - group_id: "123456789"    # 你的QQ群号
+    enabled: true
+    welcome_enabled: true
+    keyword_filter_enabled: true
+    auto_reply_enabled: true
+    moderation_enabled: true
+
+# 关键词过滤（违规词/广告词）
+keywords:
+  - "广告"
+  - "加我微信"
+  - "兼职"
+  - "刷单"
+  - "赌博"
+  - "色情"
+  - "赌博网站"
+  - "博彩"
+  - "代理"
+  - "中奖"
+  - "免费领"
+  
+# 违规处理策略
+moderation:
+  warn_threshold: 1           # 触发多少次警告后执行操作
+  mute_duration: 600          # 禁言时长（秒），600 = 10分钟
+  auto_kick_after_warns: 3    # 达到多少次警告后自动踢出（0=不踢出）
+  notify_group: true          # 违规时是否在群里发提醒
+
+# 定时任务（cron 格式：分 时 * *）
+tasks:
+  - name: "早安打卡"
+    cron: "0 8 * * *"
+    message: "大家早上好！新的一天开始了，记得签到哦~"
+    enabled: true
+  - name: "晚安提醒"
+    cron: "0 22 * * *"
+    message: "夜深了，大家早点休息，晚安~"
+    enabled: true
+  - name: "周末提醒"
+    cron: "0 10 * * 0"
+    message: "周末愉快！今天有什么活动吗？"
+    enabled: true
+
+# 入群欢迎配置
+welcome:
+  default_message: "欢迎新朋友 {nickname} 加入群聊！请先阅读群公告~"
+  enable_at: true              # 是否@新人
+  send_private: false          # 是否同时发送私聊欢迎
+
+# 自动回复配置
+auto_reply:
+  rules:
+    - keywords: ["你好", "您好", "hello", "hi"]
+      reply: "你好呀！有什么可以帮你的吗？"
+    - keywords: ["时间", "几点", "日期", "今天"]
+      reply: "当前时间是：{time}"
+    - keywords: ["规则", "群规"]
+      reply: "请查看群公告，里面有详细的群规说明~"
+    - keywords: ["谢谢", "感谢"]
+      reply: "不客气，有问题随时问我~"
+  fallback_reply: "我收到了你的消息，但还在学习中，稍后回复你~"
+
+# 统计配置
+stats:
+  track_messages: true         # 是否统计消息数
+  track_members: true          # 是否统计成员进出
+  daily_report: false           # 是否每日发送统计报告（需配置任务）
+
+# 数据存储
+storage:
+  data_file: "storage/data.json"
+  backup_interval: 86400       # 数据备份间隔（秒）
+
+# 日志
+logging:
+  level: "INFO"
+  file: "bot.log"
