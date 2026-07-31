@@ -85,6 +85,7 @@ class KeywordFilterHandler:
             "reason": reason,
             "time": datetime.now().isoformat(),
         })
+        logger.info(f"记录警告: 用户={user_id} 群={group_id} 原因={reason} 总次数={self.data['warns'][key]['count']}")
         self.save()
 
     def _get_warn_count(self, user_id: str, group_id: str) -> int:
@@ -104,5 +105,10 @@ class KeywordFilterHandler:
         return False
 
     def save(self):
-        from bot import save_data
-        save_data()
+        import json
+        from pathlib import Path
+        from bot import DATA_PATH
+        DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with open(DATA_PATH, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, ensure_ascii=False, indent=2)
+        logger.info(f"数据已保存: warns={len(self.data.get('warns', {}))} 条")

@@ -217,9 +217,6 @@ async def shutdown():
 
 if __name__ == "__main__":
     import uvicorn
-    load_config()
-    load_data()
-    register_handlers()
-    port = config.get("server", {}).get("port", 8080)
+    port = config.get("server", {}).get("port", 8083) if config else 8083
     logger.info(f"启动服务器，监听端口: {port}")
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="warning")

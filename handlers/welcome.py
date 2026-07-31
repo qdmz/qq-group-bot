@@ -67,5 +67,9 @@ class WelcomeHandler:
         return False
 
     def save(self):
-        from bot import save_data
-        save_data()
+        import json
+        from pathlib import Path
+        from bot import DATA_PATH
+        DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with open(DATA_PATH, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, ensure_ascii=False, indent=2)
